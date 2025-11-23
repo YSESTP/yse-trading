@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YSE TRADING | Menu Principal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+        /* Fusion des thèmes : Base sombre avec accents cyan/or pour harmonisation */
+        :root {
+            --cyan-glow: #00e5ff; /* De index.html */
+            --dark-bg: #050505;
+            --panel-bg: #0f0f0f;
+            --border-color: #262626;
+            --color-primary: #FFC300; /* Or (Gold) de indexé.html */
+            --color-secondary: #E5E4E2; /* Platine / Argent */
+            --color-background: #080808;
+            --color-card: #1a1a1a;
+            --color-text: #f0f0f0;
+            --color-muted: #444444;
+        }
+        body {
+            background-color: var(--dark-bg);
+            color: #e5e5e5;
+            font-family: 'Manrope', 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+        }
+        .border-gradient {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .border-gradient:hover {
+            border-color: var(--cyan-glow);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+        }
+        .glass-panel {
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+        .step-line {
+            position: absolute;
+            left: 24px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: #262626;
+            z-index: 0;
+        }
+        .last-step .step-line { display: none; }
+        
+        /* Animation subtile */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Styles de indexé.html intégrés */
+        .section-padding {
+            padding: 40px 6% 40px 6%; 
+            max-width: 1280px;
+            margin: auto;
+            position: relative;
+            z-index: 10;
+        }
+        @media (min-width: 1024px) {
+            .section-padding {
+                padding: 100px 5% 100px 5%;
+            }
+        }
+        .accent-text {
+            color: var(--color-primary);
+        }
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.7;
+        }
+        .particle {
+            position: absolute;
+            background: var(--color-secondary);
+            opacity: 0.3;
+            border-radius: 50%;
+            animation: pulse 6s infinite ease-in-out;
+            box-shadow: 0 0 5px rgba(255, 195, 0, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(0.8); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .premium-card {
+            background-color: var(--color-card);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 195, 0, 0.1);
+            border: 1px solid var(--color-muted);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .premium-card {
+                padding: 2.5rem;
+            }
+        }
+        .premium-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 195, 0, 0.4);
+        }
+        .cta-button {
+            background: linear-gradient(90deg, #FFC300 0%, #E5E4E2 100%);
+            color: var(--color-background);
+            font-weight: 900;
+            padding: 12px 32px;
+            border-radius: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(255, 195, 0, 0.5);
+            white-space: nowrap; 
+            max-width: 100%;
+        }
+        @media (min-width: 640px) {
+            .cta-button {
+                padding: 16px 48px; 
+            }
+        }
+        .cta-button:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 6px 20px rgba(255, 195, 0, 0.7);
+            transform: scale(1.02);
+        }
+        .nav-link, .contact-btn {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover, .contact-btn:hover {
+            color: var(--color-primary) !important;
+            transform: scale(1.05);
+            text-shadow: 0 0 5px rgba(255, 195, 0, 0.5);
+        }
+        .title-glow {
+            text-shadow: 0 0 10px rgba(255, 195, 0, 0.3);
+        }
+        .step-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-secondary);
+            text-shadow: 0 0 10px rgba(229, 228, 226, 0.5);
+        }
+        @media (min-width: 768px) {
+            .step-number {
+                font-size: 3.5rem;
+            }
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-content, .gate-content {
+            animation: fadeInScale 0.3s ease-out forwards;
+        }
+        .responsive-title {
+            font-size: 2.5rem;
+            line-height: 1.1;
+        }
+        @media (min-width: 640px) {
+            .responsive-title {
+                font-size: 4rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .responsive-title {
+                font-size: 5rem;
+            }
+        }
+
+        /* Styles pour sous-pages internes */
+        #menu-section, #partenaire-section, #bot-section {
+            display: none;
+        }
+        #menu-section {
+            display: block;
+        }
+        .back-button {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-black">
+
+    <!-- Fond Technique Animé (de indexé.html) -->
+    <div class="tech-bg" id="tech-bg"></div>
+
+    <!-- Navigation Minimaliste (Fusionnée) -->
+    <nav class="fixed w-full z-50 top-0 border-b border-white/5 bg-black/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-gem text-3xl text-cyan-400 drop-shadow-[0_0_15px_rgba(0,229,255,0.6)]"></i>
+                <span class="font-bold text-xl tracking-wider text-white">YSE <span class="text-cyan-400 font-light">TRADING</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-400">
+                <a href="#" onclick="showSection('menu-section')" class="nav-link hover:text-white transition-colors">Menu Principal</a>
+                <a href="#" onclick="showSection('partenaire-section')" class="nav-link hover:text-white transition-colors">Devenir Partenaire</a>
+                <a href="#" onclick="showSection('bot-section')" class="nav-link hover:text-white transition-colors">Rejoindre le BOT</a>
+                <a href="https://t.me/ysestp" target="_blank" class="contact-btn flex items-center gap-2 hover:text-white transition-colors">
+                    <i class="fab fa-telegram"></i> Contact
+                </a>
+            </div>
+            <a href="https://t.me/ysestp" target="_blank" class="md:hidden contact-btn text-base font-bold flex items-center p-2 rounded-lg hover:bg-white/5 transition duration-200">
+                <i class="fab fa-telegram mr-2"></i> Contact
+            </a>
+        </div>
+    </nav>
+
+    <!-- Section Menu Principal -->
+    <section id="menu-section" class="pt-40 pb-20 px-6 relative overflow-hidden min-h-screen flex items-center justify-center">
+        <!-- Effet de fond -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-900/10 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-8 animate-float">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Bienvenue sur YSE TRADING
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tight">
+                Choisissez votre chemin
+            </h1>
+            
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+                Devenez partenaire et bénéficiez de commissions attractives en parrainant de nouveaux utilisateurs, ou inscrivez-vous au BOT pour réserver votre accès et optimiser vos investissements dès le lancement du projet.
+            </p>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                <a href="#" onclick="showSection('partenaire-section')" class="w-full md:w-auto px-8 py-4 bg-white text-black font-bold rounded hover:bg-cyan-50 text-lg transition-all transform hover:scale-[1.02]">
+                    Devenir Partenaire
+                </a>
+                <a href="#" onclick="showSection('bot-section')" class="w-full md:w-auto px-8 py-4 bg-transparent border border-white/20 text-white font-medium rounded hover:bg-white/5 text-lg transition-all">
+                    Rejoindre le BOT
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Partenaire : Contenu de indexé.html (sans nested HTML) -->
+    <section id="partenaire-section" class="pt-20 px-6 relative" style="display: none;">
+        <button onclick="showSection('menu-section')" class="back-button px-4 py-2 bg-transparent border border-white/20 text-white font-medium rounded hover:bg-white/5 text-lg transition-all">
+            Retour au Menu
+        </button>
+
+        <!-- CONTENU PRINCIPAL DU SITE de indexé.html -->
+        <div id="mainContent">
+            
+            <!-- HEADER / NAVIGATION (fusionné avec la nav principale, donc optionnel ici) -->
+
+            <!-- HERO SECTION - Rôle du Promoteur Professionnel -->
+            <section class="section-padding min-h-[90vh] flex items-center justify-center text-center">
+                <div class="max-w-6xl">
+                    <!-- Icône de Luxe/Performance -->
+                    <i class="fa-solid fa-gem text-5xl sm:text-7xl mb-6 sm:mb-8" style="color: var(--color-primary);"></i>
+                    
+                    <h1 class="responsive-title font-black mb-4 sm:mb-6 tracking-tighter title-glow">
+                        YSE TRADING : <span class="accent-text">PARTENARIAT</span> EXCLUSIF
+                    </h1>
+                    <p class="text-base sm:text-xl font-light text-gray-300 max-w-4xl mx-auto mb-8 sm:mb-10 border-b-2 border-primary/20 pb-4">
+                        Nous recrutons les <strong>Partenaires Stratégiques</strong> qui contribueront à l'expansion d'un projet dont le potentiel de revenu est estimé à <strong class="text-secondary">plus d'1 Million de Dollars par mois</strong>.
+                    </p>
+                    
+                    <!-- CTA Principal pour Telegram -->
+                    <button onclick="showContactModal()" class="cta-button text-base sm:text-xl w-full sm:w-auto">
+                        <i class="fa-brands fa-telegram mr-2 sm:mr-3"></i> ACTIVER MON ACCÈS PRIVÉ
+                    </button>
+                    
+                    <p class="mt-4 text-xs sm:text-sm text-gray-500">
+                        Tous les niveaux (Staff, Partenaires, Traders) sont opérés sous un modèle <strong class="text-green-400">100% GRATUIT</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 1. VOTRE MISSION - LE RÔLE DÉTAILLÉ DU PROMOTEUR -->
+            <section id="mission" class="section-padding">
+                <h2 class="text-3xl sm:text-5xl font-extrabold mb-8 sm:mb-12 text-white text-center title-glow">
+                    Rôle du Partenaire
+                </h2>
+                
+                <!-- Grid adaptative -->
+                <div class="grid lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Rôle 1: Stratégie de Diffusion -->
+                    <div class="premium-card">
+                        <span class="step-number">01</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mt-4 mb-3 text-secondary">Stratégie de Diffusion</h3>
+                        <p class="text-gray-400 mb-4 text-sm sm:text-base">
+                            Votre mission est d'utiliser les plateformes de contenu pour générer un flux d'utilisateurs qualifiés. Vous ciblez les futurs <strong class="accent-text">Traders</strong> pour le lancement public (Juin 2026).
+                        </p>
+                        <div class="flex space-x-3 text-xl sm:text-2xl">
+                            <i class="fa-brands fa-tiktok text-gray-500 hover:text-secondary transition"></i>
+                            <i class="fa-brands fa-instagram text-gray-500 hover:text-secondary transition"></i>
+                            <i class="fa-brands fa-youtube text-gray-500 hover:text-secondary transition"></i>
+                        </div>
+                    </div>
+
+                    <!-- Rôle 2: Affiliation et Traçabilité -->
+                    <div class="premium-card">
+                        <span class="step-number">02</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mt-4 mb-3 text-secondary">Lien d'Affiliation Exclusif</h3>
+                        <p class="text-gray-400 mb-4 text-sm sm:text-base">
+                            Vous diffusez votre lien d'affiliation unique, le seul identifiant permettant de suivre vos performances et de valider votre quote-part dans le pool de commissions.
+                        </p>
+                        <div class="flex items-center text-xs font-medium p-2 rounded-lg bg-black/50 border border-primary/50">
+                            <i class="fa-solid fa-link text-primary mr-2"></i>
+                            Lien personnel = <strong class="ml-1 text-white">Base de calcul</strong>
+                        </div>
+                    </div>
+
+                    <!-- Rôle 3: Cercle Privé de Décision -->
+                    <div class="premium-card">
+                        <span class="step-number">03</span>
+                        <h3 class="text-xl sm:text-2xl font-bold mt-4 mb-3 text-secondary">Cercle Privé Stratégique</h3>
+                        <p class="text-gray-400 mb-4 text-sm sm:text-base">
+                            Vous intégrez le canal Telegram privé, l'espace de communication directe avec les fondateurs pour les stratégies de croissance et la redistribution financière.
+                        </p>
+                        <button onclick="showContactModal()" class="text-xs font-bold text-primary hover:underline flex items-center">
+                            <i class="fa-brands fa-telegram mr-2"></i> Rejoindre le Canal Privé
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TRACER ET MAXIMISER VOS GAINS - LE SIMULATEUR ADAPTÉ -->
+            <section id="gains" class="section-padding bg-gray-900/40 border-t border-b border-gray-900">
+                <h2 class="text-3xl sm:text-5xl font-extrabold mb-8 text-white text-center title-glow">
+                    Simulateur de Gains
+                </h2>
+                <p class="text-base sm:text-xl text-gray-400 text-center mb-10 max-w-3xl mx-auto">
+                    Une quote-part de <strong class="font-bold text-primary">30% du revenu total</strong> est allouée au Pool des Partenaires.
+                </p>
+
+                <!-- Conteneur Simulateur : Utilise la flexibilité pour s'adapter -->
+                <div class="premium-card border-2 border-primary/50 flex flex-col lg:flex-row gap-6 lg:gap-12 items-start">
+                    
+                    <!-- Gauche: Contrôles de Simulation -->
+                    <div class="w-full lg:w-1/2">
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-6 accent-text">
+                            Projection de Revenu Mensuel
+                        </h3>
+                        
+                        <!-- Bloc de Revenu Projeté -->
+                        <div class="bg-black/20 p-4 rounded-xl mb-6">
+                            <p class="text-sm font-bold text-gray-300">Pool de Commissions Partenaires (30%) :</p>
+                            <p class="text-3xl sm:text-4xl font-extrabold text-primary mt-1">$330,000</p>
+                        </div>
+                        
+                        <!-- CONTROLE : Champ de saisie -->
+                        <div class="mb-6">
+                            <label for="peopleBrought" class="block text-sm font-medium text-white mb-2">
+                                Utilisateurs Actifs Acquéris :
+                            </label>
+                            <!-- Le champ est W-FULL sur mobile et desktop -->
+                            <input type="number" id="peopleBrought" value="500" min="1" max="10000" oninput="calculateReturns()" 
+                                   class="w-full p-3 rounded-lg bg-black/80 border border-secondary/50 text-white text-xl focus:border-primary focus:ring-primary focus:outline-none"
+                                   placeholder="Ex: 500">
+                            <p class="text-xs text-gray-500 mt-2 italic">
+                                Basé sur une cible globale de 10,000 utilisateurs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Droite: Affichage des Résultats -->
+                    <div class="w-full lg:w-1/2 p-4 sm:p-6 bg-black/40 rounded-xl border border-secondary/50 flex flex-col justify-center">
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 text-secondary text-center">
+                            Votre Commission Estimée
+                        </h3>
+                        
+                        <!-- Résultat 1: Quote-Part -->
+                        <div class="flex justify-between items-center border-b border-gray-700 pb-3 mb-3">
+                            <span class="text-gray-400 text-sm sm:text-base font-medium">Votre Quote-Part du Pool :</span>
+                            <span id="percentageShare" class="text-2xl font-bold accent-text">5 %</span>
+                        </div>
+                        
+                        <!-- Résultat 2: Gain Total -->
+                        <div class="flex flex-col items-center pt-2">
+                            <strong class="text-white text-lg sm:text-xl font-black mb-1">
+                                COMMISSION MENSUELLE (USD) :
+                            </strong>
+                            <span id="estimatedReturn" class="text-4xl sm:text-5xl font-extrabold text-green-400 transition-colors duration-300">
+                                $16,500
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. EVOLUTION STAFF & ÉTAPES CLÉS (Juin 2026) -->
+            <section id="evolution" class="section-padding">
+                <h2 class="text-3xl sm:text-5xl font-extrabold mb-10 text-white text-center title-glow">
+                    Carrière Staff 2026
+                </h2>
+
+                <div class="max-w-4xl mx-auto">
+                    <h3 class="text-xl sm:text-3xl font-bold text-primary mb-4 text-center">
+                        Postes Staff à Salarié : Juin 2026
+                    </h3>
+                    
+                    <!-- Grid adaptative -->
+                    <div class="grid md:grid-cols-2 gap-6 sm:gap-8 mb-10">
+                        <!-- Staff Benefits -->
+                        <div class="premium-card">
+                            <i class="fa-solid fa-briefcase text-3xl text-white mb-3"></i>
+                            <h4 class="text-lg font-bold accent-text mb-2">Statut de Membre du Staff</h4>
+                            <ul class="space-y-2 text-gray-400 text-xs sm:text-sm">
+                                <li><i class="fa-solid fa-money-check-dollar text-green-400 mr-2"></i> <strong class="text-white">RÉMUNÉRATION FIXE</strong> (Hors affiliation)</li>
+                                <li><i class="fa-solid fa-sitemap text-green-400 mr-2"></i> Responsabilités structurelles (Modération, R&D)</li>
+                                <li><i class="fa-solid fa-bullhorn text-green-400 mr-2"></i> Participation aux décisions stratégiques</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Projet Status -->
+                        <div class="premium-card">
+                            <i class="fa-solid fa-calendar-check text-3xl text-white mb-3"></i>
+                            <h4 class="text-lg font-bold accent-text mb-2">Progression Équipe</h4>
+                            <!-- La barre de progression n'était pas définie, je la retire pour la simplicité du fix, gardant l'info clé -->
+                            <p class="text-sm text-secondary italic font-bold">
+                                L'opportunité d'intégrer le cercle est limitée. Intégrez-nous maintenant pour sécuriser votre quote-part maximale et votre potentiel de carrière 2026.
+                            </p>
+                            <p class="mt-2 text-xs text-gray-500">
+                                Objectif d'équipe stratégique atteint à 80%.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-6">
+                        <button onclick="showContactModal()" class="cta-button text-base sm:text-lg">
+                            <i class="fa-solid fa-user-plus mr-2"></i> REJOINDRE LE CERCLE
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ACCÈS PRIVÉ ET MANDAT DE CONTACT OBLIGATOIRE -->
+            <section id="access" class="section-padding bg-black border-t border-secondary/50">
+                <div class="text-center max-w-4xl mx-auto">
+                    <h2 class="text-3xl sm:text-5xl font-extrabold mb-8 text-secondary title-glow">
+                        Protocole de Validation
+                    </h2>
+                    <p class="text-base sm:text-xl text-gray-300 mb-10">
+                        L'accès à la liste des Partenaires est <strong class="font-black text-primary">strictement privé</strong>.
+                    </p>
+
+                    <div class="premium-card p-6 sm:p-10 border-2 border-primary/50">
+                        <div class="flex flex-col sm:flex-row items-center justify-center mb-6">
+                            <i class="fa-brands fa-telegram text-5xl sm:text-6xl text-primary mb-4 sm:mb-0 sm:mr-6"></i>
+                            <h3 class="text-xl sm:text-4xl font-extrabold text-white text-center sm:text-left">
+                                Contact Privé Impératif.
+                            </h3>
+                        </div>
+                        <p class="text-sm sm:text-base text-gray-400 mb-8">
+                            Pour obtenir votre identifiant d'affiliation unique et être intégré au canal Telegram des partenaires, vous devez <strong>obligatoirement initier le contact en privé</strong>.
+                        </p>
+                        
+                        <!-- CTA Final (Optimisé pour ne pas déborder) -->
+                        <a href="https://t.me/ysestp" target="_blank" class="cta-button text-lg px-6 py-3 w-full sm:w-auto">
+                            <i class="fa-solid fa-phone-volume mr-3"></i> CONTACT
+                        </a>
+                        <p class="mt-4 text-xs text-gray-500 italic">
+                            Le nom d'utilisateur Telegram (@ysestp) est le point de contact unique.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="py-6 sm:py-8 border-t border-gray-900 text-center text-gray-600 text-xs sm:text-sm px-4">
+                <p>YSE TRADING | Partenariat d'Affiliation Exclusif | Services 100% GRATUITS.</p>
+                <p class="mt-2">Lancement Commercial : Juin 2026</p>
+                <!-- Ajout d'un bouton de contact pour la cohérence même si un autre est dans la section -->
+                <button onclick="showContactModal()" class="contact-btn text-xs mt-3 hover:text-white transition duration-200">
+                     Contacter l'équipe
+                </button>
+            </footer>
+
+        </div> <!-- Fin de #mainContent -->
+
+        <!-- MODAL DE CONTACT / CONFIRMATION -->
+        <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-80 z-[100] hidden flex items-center justify-center p-4">
+            <div class="modal-content bg-black p-6 sm:p-8 rounded-xl shadow-2xl max-w-sm sm:max-w-md w-full border border-primary/50 text-center">
+                <i class="fa-brands fa-telegram text-6xl" style="color: var(--color-primary);"></i>
+                <h3 class="text-xl sm:text-3xl font-bold mt-4 mb-3 text-white">Validation Manuelle</h3>
+                <p class="text-gray-300 mb-6 text-xs sm:text-base">
+                    L'intégration au cercle stratégique et l'obtention de votre identifiant nécessitent un contact privé.
+                </p>
+                <!-- CTA Modale (Optimisé: Texte réduit) -->
+                <a href="https://t.me/ysestp" target="_blank" class="cta-button w-full mb-4 text-base sm:text-lg">
+                    <i class="fa-solid fa-comment-dots mr-2"></i> TELEGRAM
+                </a>
+                <button onclick="closeContactModal()" class="text-sm text-gray-500 hover:text-white transition">
+                     
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Section BOT : Contenu de index.html (sans nested HTML) -->
+    <section id="bot-section" class="pt-20 px-6 relative" style="display: none;">
+        <button onclick="showSection('menu-section')" class="back-button px-4 py-2 bg-transparent border border-white/20 text-white font-medium rounded hover:bg-white/5 text-lg transition-all">
+            Retour au Menu
+        </button>
+
+        <!-- Hero Section : Clarté et Vision -->
+        <header class="pt-40 pb-20 px-6 relative overflow-hidden">
+            <!-- Effet de fond -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] -z-10"></div>
+
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-900/10 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-8 animate-float">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    Phase de Pré-Lancement
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tight">
+                    L'Algorithme de Trading <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-300 to-cyan-600 text-glow">Haute Fréquence</span>
+                </h1>
+                
+                <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+                    Une approche mathématique du marché BTCUSD. Pas d'émotions, juste de l'exécution.
+                    <span class="text-white font-medium block mt-2">Lancement public officiel : Juin 2026.</span>
+                </p>
+
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                    <button onclick="document.getElementById('procedure').scrollIntoView({behavior: 'smooth'})" class="w-full md:w-auto px-8 py-4 bg-white text-black font-bold rounded hover:bg-cyan-50 text-lg transition-all transform hover:scale-[1.02]">
+                        Sécuriser ma place
+                    </button>
+                    <button onclick="document.getElementById('concept').scrollIntoView({behavior: 'smooth'})" class="w-full md:w-auto px-8 py-4 bg-transparent border border-white/20 text-white font-medium rounded hover:bg-white/5 text-lg transition-all">
+                        Comment ça marche ?
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section Explication : Le "Quoi" et le "Pourquoi" -->
+        <section id="concept" class="py-20 px-6 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    
+                    <!-- Colonne Texte -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-6">Comprendre le système</h2>
+                        <div class="space-y-8">
+                            <div>
+                                <h3 class="text-cyan-400 font-bold text-lg mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-crosshairs"></i> Stratégie Range Breakout
+                                </h3>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Le marché passe 70% de son temps en "range" (consolidation). Notre bot identifie mathématiquement les points de rupture (breakout) sur le Bitcoin (BTCUSD) pour entrer en position exactement au moment où la volatilité explose.
+                                </p>
+                            </div>
+                            <div>
+                                <h3 class="text-cyan-400 font-bold text-lg mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-halved"></i> Gestion du Risque Automatisée
+                                </h3>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Le problème n°1 des traders est l'émotion. YSE TRADING élimine ce facteur. Chaque trade a un Stop Loss et un Take Profit définis à l'avance. Le ratio risque/récompense vise des multiples élevés (x10+).
+                                </p>
+                            </div>
+                            <div>
+                                <h3 class="text-cyan-400 font-bold text-lg mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-users-viewfinder"></i> Transparence Totale
+                                </h3>
+                                <p class="text-gray-400 leading-relaxed">
+                                    Ce n'est pas un système "boîte noire". Le créateur utilise le même bot, sur les mêmes signaux. Vous voyez l'historique, les gains, et les pertes en temps réel via le canal Telegram.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonne Stats (Grid clean) -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-panel p-6 rounded-xl border-gradient">
+                            <p class="text-4xl font-bold text-white mb-1">80%</p>
+                            <p class="text-xs uppercase tracking-widest text-gray-500">Taux de Réussite*</p>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl border-gradient">
+                            <p class="text-4xl font-bold text-cyan-400 mb-1">BTC</p>
+                            <p class="text-xs uppercase tracking-widest text-gray-500">Paire unique</p>
+                        </div>
+                        <div class="glass-panel p-6 rounded-xl border-gradient col-span-2">
+                            <div class="flex items-end justify-between mb-2">
+                                <p class="text-4xl font-bold text-white">x10</p>
+                                <span class="text-green-400 text-sm font-mono">+124% ce mois</span>
+                            </div>
+                            <p class="text-xs uppercase tracking-widest text-gray-500">Ratio Risque/Gain Potentiel</p>
+                            <!-- Fake Graph Line -->
+                            <div class="h-1 w-full bg-gray-800 mt-4 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyan-600 to-cyan-300 w-[80%]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Procédure : La timeline claire -->
+        <section id="procedure" class="py-24 px-6 bg-[#080808]">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-white">Votre Roadmap vers Juin 2026</h2>
+                    <p class="text-gray-500 mt-4">L'accès au bot nécessite une préparation technique spécifique. Voici les étapes à valider dès maintenant.</p>
+                </div>
+
+                <div class="relative space-y-12">
+                    
+                    <!-- Step 1 -->
+                    <div class="relative pl-16">
+                        <div class="step-line"></div>
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gray-900 border border-cyan-500/50 rounded-full flex items-center justify-center text-cyan-400 font-bold z-10 shadow-[0_0_15px_rgba(0,229,255,0.2)]">1</div>
+                        
+                        <h3 class="text-xl font-bold text-white mb-2">Inscription Broker Partenaire</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Pour que le robot puisse se connecter à votre compte, vous devez obligatoirement utiliser notre lien partenaire. Cela assure la compatibilité technique de l'API.
+                        </p>
+                        <div class="p-4 bg-gray-900/50 border border-dashed border-gray-700 rounded text-center">
+                            <span class="text-gray-500 text-sm">Le lien est disponible uniquement sur demande Telegram</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative pl-16">
+                        <div class="step-line"></div>
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 font-bold z-10">2</div>
+                        
+                        <h3 class="text-xl font-bold text-white mb-2">Dépôt du Capital (350€ Min)</h3>
+                        <p class="text-gray-400 text-sm">
+                            Le robot nécessite une marge de sécurité pour fonctionner. Le capital minimum requis est de 350€. 
+                            <br><strong class="text-cyan-500">Important :</strong> Cet argent reste sur VOTRE compte broker. Vous ne nous l'envoyez jamais. Vous gardez le contrôle total des retraits.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative pl-16 last-step">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-cyan-500 text-black rounded-full flex items-center justify-center font-bold z-10 shadow-lg shadow-cyan-500/20">3</div>
+                        
+                        <h3 class="text-xl font-bold text-white mb-2">Lancement & Connexion (Juin 2026)</h3>
+                        <p class="text-gray-400 text-sm">
+                            Une fois les étapes 1 et 2 validées, votre place est réservée. En Juin 2026, vous recevrez le tutoriel de connexion pour lier le bot à votre compte et commencer le trading automatique.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- CTA Final -->
+                <div class="mt-20 text-center">
+                    <a href="https://t.me/ysestp" target="_blank" class="inline-flex items-center gap-3 bg-white text-black font-bold py-5 px-10 rounded hover:bg-cyan-50 transition-all text-lg shadow-xl shadow-cyan-900/20">
+                        <i class="fab fa-telegram text-2xl text-cyan-600"></i>
+                        Contacter le Support pour Démarrer
+                    </a>
+                    <p class="mt-6 text-sm text-gray-600">
+                        Aucun paiement n'est requis sur ce site. Tout se passe via le broker régulé.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-10 border-t border-white/5 text-center text-gray-600 text-xs">
+            <p class="mb-2">© 2025 YSE TRADING. Tous droits réservés.</p>
+            <p>Avertissement sur les risques : Le trading comporte des risques de perte en capital. Les performances passées ne garantissent pas les résultats futurs.</p>
+        </footer>
+
+    </section>
+
+    <!-- Scripts fusionnés -->
+    <script>
+        function showSection(sectionId) {
+            document.getElementById('menu-section').style.display = 'none';
+            document.getElementById('partenaire-section').style.display = 'none';
+            document.getElementById('bot-section').style.display = 'none';
+            document.getElementById(sectionId).style.display = 'block';
+            window.scrollTo(0, 0); // Remonter en haut
+        }
+
+        // --- ANIMATION DE FOND (PARTICULES) ---
+        function createParticle(container) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 4 + 4; 
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            particle.style.top = `${Math.random() * 100}vh`;
+            particle.style.left = `${Math.random() * 100}vw`;
+            
+            const duration = Math.random() * 5 + 4;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `${-Math.random() * duration}s`; 
+
+            container.appendChild(particle);
+        }
+
+        const techContainer = document.getElementById('tech-bg');
+        if (techContainer) {
+            const numParticles = window.innerWidth > 768 ? 80 : 50; 
+            for (let i = 0; i < numParticles; i++) {
+                createParticle(techContainer);
+            }
+        }
+
+        // --- SIMULATEUR DE GAINS ---
+        const TOTAL_MEMBERS = 10000;
+        const PROMOTER_POOL_PERCENT = 0.30;
+        const PROJECTED_NET_REVENUE_USD = 1100000; 
+        const PROMOTER_POOL_USD = PROJECTED_NET_REVENUE_USD * PROMOTER_POOL_PERCENT;
+
+        function calculateReturns() {
+            const inputElement = document.getElementById('peopleBrought');
+            if (!inputElement) return; 
+
+            const percentageElement = document.getElementById('percentageShare');
+            const returnElement = document.getElementById('estimatedReturn');
+
+            let people = parseFloat(inputElement.value);
+
+            if (isNaN(people) || people < 1) {
+                people = 0;
+            }
+            
+            people = Math.min(people, TOTAL_MEMBERS);
+            if (people > TOTAL_MEMBERS) inputElement.value = TOTAL_MEMBERS;
+            
+
+            const percentage = (people / TOTAL_MEMBERS); 
+            
+            const estimatedReturnUSD = percentage * PROMOTER_POOL_USD;
+
+            const percentageDisplay = (percentage * 100).toFixed(2);
+            percentageElement.textContent = `${percentageDisplay} %`;
+            
+            const returnDisplay = new Intl.NumberFormat('fr-FR', { 
+                style: 'currency', 
+                currency: 'USD', 
+                minimumFractionDigits: 0, 
+                maximumFractionDigits: 0 
+            }).format(estimatedReturnUSD).replace('US$', '$');
+            
+            returnElement.textContent = returnDisplay;
+            
+            if (estimatedReturnUSD > 30000) {
+                returnElement.classList.remove('text-green-400');
+                returnElement.classList.add('text-primary'); 
+            } else {
+                returnElement.classList.remove('text-primary');
+                returnElement.classList.add('text-green-400');
+            }
+        }
+
+        window.addEventListener('load', function() {
+            const inputElement = document.getElementById('peopleBrought');
+            if (inputElement) {
+                inputElement.value = 500;
+                calculateReturns();
+            }
+        });
+        
+        // --- GESTION DE LA MODALE ---
+        const contactModal = document.getElementById('contactModal');
+
+        function showContactModal() {
+            if (contactModal) {
+                contactModal.classList.remove('hidden');
+            }
+        }
+
+        function closeContactModal() {
+            if (contactModal) {
+                contactModal.classList.add('hidden');
+            }
+        }
+        
+        window.onclick = function(event) {
+            if (event.target == contactModal) {
+                closeContactModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
